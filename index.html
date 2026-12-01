@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tattobyhunt | Premium Tattoo Studio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- CSS VARIABLES --- */
+        :root {
+            --bg-dark: #050505;
+            --bg-secondary: #0d0d0d;
+            --gold: #d4af37;
+            --gold-light: #f3e5ab;
+            --gold-hover: #b5952f;
+            --text-light: #eaeaea;
+            --text-muted: #888;
+            --font-heading: 'Cinzel', serif;
+            --font-body: 'Montserrat', sans-serif;
+        }
+
+        /* --- RESET & GLOBAL --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html { 
+            scroll-behavior: smooth; 
+            -webkit-text-size-adjust: 100%; 
+        }
+
+        html.no-smooth { scroll-behavior: auto !important; }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+            line-height: 1.6;
+            position: relative;
+            width: 100%;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        /* --- ANIMASI --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes shimmerReverse {
+            0% { background-position: 200% center; }
+            100% { background-position: -200% center; }
+        }
+
+        /* --- NAVBAR & MENU --- */
+        nav {
+            position: fixed; top: 0; width: 100%; padding: 12px 20px;
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(5, 5, 5, 0.98); 
+            z-index: 1000; border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+            transition: all 0.4s ease; height: 70px;
+        }
+
+        .logo-container { display: flex; align-items: center; gap: 10px; z-index: 1001; }
+        
+        .logo-img {
+            height: 40px; width: auto; object-fit: contain;
+            border-radius: 4px; border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .logo-text {
+            font-family: var(--font-heading); font-size: 18px;
+            font-weight: 700; color: var(--gold); letter-spacing: 1px;
+        }
+
+        #menu-toggle { display: none; }
+
+        .hamburger {
+            display: flex; flex-direction: column; justify-content: space-between;
+            width: 30px; height: 20px; cursor: pointer; z-index: 1001; padding: 2px 0;
+        }
+
+        .hamburger span {
+            display: block; width: 100%; height: 2px;
+            background-color: var(--gold); transition: all 0.4s ease; border-radius: 2px;
+        }
+
+        #menu-toggle:checked ~ .hamburger span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+        #menu-toggle:checked ~ .hamburger span:nth-child(2) { opacity: 0; }
+        #menu-toggle:checked ~ .hamburger span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+
+        .nav-menu {
+            position: fixed; top: 0; right: -100%; width: 100%; height: 100vh;
+            background: #050505; 
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            gap: 20px; transition: right 0.5s cubic-bezier(0.77, 0, 0.175, 1); z-index: 1000; padding: 20px;
+        }
+
+        #menu-toggle:checked ~ .nav-menu { right: 0; }
+
+        .nav-menu a, .dropdown-btn {
+            font-family: var(--font-heading); font-size: 1.5rem;
+            text-transform: uppercase; letter-spacing: 2px; color: var(--text-light);
+            transition: color 0.3s; position: relative; background: none; border: none;
+            cursor: pointer; text-align: center;
+        }
+
+        .nav-menu a:hover, .dropdown-btn:hover { color: var(--gold); }
+
+        /* --- DROPDOWN MEDIA SOSIAL --- */
+        .dropdown-container { 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            position: relative;
+            width: 100%;
+        }
+
+        #sosmed-toggle { display: none; }
+
+        .dropdown-btn-label {
+            font-family: var(--font-heading); font-size: 1.5rem;
+            text-transform: uppercase; letter-spacing: 2px; color: var(--text-light);
+            cursor: pointer; text-align: center; transition: color 0.3s;
+        }
+
+        #sosmed-toggle:checked ~ .dropdown-btn-label { color: var(--gold); }
+
+        .dropdown-content {
+            display: none; 
+            flex-direction: column; 
+            align-items: center; 
+            gap: 15px;
+            margin-top: 20px; 
+            padding: 15px 25px; 
+            background: rgba(212, 175, 55, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.2); 
+            border-radius: 8px; 
+            animation: fadeInUp 0.3s ease;
+            width: 100%;
+            max-width: 300px;
+        }
+
+        #sosmed-toggle:checked ~ .dropdown-content { display: flex; }
+
+        .dropdown-content a { 
+            font-size: 1.1rem; 
+            letter-spacing: 1px; 
+            color: var(--gold-light);
+            padding: 10px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            width: 100%;
+        }
+        .dropdown-content a:last-child { border-bottom: none; }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh; min-height: 600px; 
+            background-image: url('./background.png');
+            background-size: cover; 
+            background-position: center; 
+            background-repeat: no-repeat;
+            display: flex;
+            align-items: center; justify-content: center; text-align: center;
+            position: relative; padding: 80px 15px 20px; 
+        }
+
+        .hero::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle, rgba(0,0,0,0.4) 0%, rgba(5,5,5,1) 90%); z-index: 1;
+        }
+
+        .hero-content {
+            position: relative; z-index: 2; width: 100%; max-width: 100%;
+            display: flex; flex-direction: column; align-items: center; animation: fadeInUp 1s ease;
+        }
+
+        .hero-content h1 {
+            font-family: var(--font-heading); font-size: clamp(1.8rem, 10vw, 6rem); 
+            margin-bottom: 10px; letter-spacing: 2px; line-height: 1.2; white-space: nowrap; 
+            background: linear-gradient(90deg, #b5952f 0%, #d4af37 25%, #fff8d6 50%, #d4af37 75%, #b5952f 100%);
+            background-size: 200% auto; color: transparent; -webkit-background-clip: text;
+            background-clip: text; animation: shimmerReverse 4s linear infinite;
+            filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.3));
+        }
+
+        .hero-content p {
+            font-size: clamp(0.6rem, 3vw, 1rem); letter-spacing: 2px; text-transform: uppercase;
+            color: var(--text-light); margin-bottom: 30px; font-weight: 400;
+        }
+
+        .gold-divider {
+            width: 60px; height: 2px; background: var(--gold); margin: 0 auto 30px; box-shadow: 0 0 10px var(--gold);
+        }
+
+        .btn-gold {
+            display: inline-block; padding: 14px 35px; background-color: transparent;
+            color: var(--gold); border: 1px solid var(--gold); font-size: 12px;
+            text-transform: uppercase; letter-spacing: 2px; font-weight: 600;
+            transition: all 0.4s ease; cursor: pointer; position: relative; overflow: hidden; border-radius: 2px;
+        }
+
+        .btn-gold::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: var(--gold); transition: left 0.4s ease; z-index: -1;
+        }
+
+        .btn-gold:hover { color: var(--bg-dark); box-shadow: 0 0 20px rgba(212, 175, 55, 0.6); }
+        .btn-gold:hover::before { left: 0; }
+
+        /* --- BUTTON VARIAN: SOLID --- */
+        .btn-gold-solid {
+            display: inline-block; padding: 14px 35px; background-color: var(--gold);
+            color: var(--bg-dark); border: 1px solid var(--gold); font-size: 12px;
+            text-transform: uppercase; letter-spacing: 2px; font-weight: 600;
+            transition: all 0.4s ease; cursor: pointer; position: relative; overflow: hidden; border-radius: 2px;
+        }
+
+        .btn-gold-solid:hover { 
+            background: transparent; 
+            color: var(--gold); 
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.6); 
+        }
+
+        /* --- SECTION TITLES & DESKRIPSI --- */
+        .section-title {
+            text-align: center; font-family: var(--font-heading); font-size: 2.2rem;
+            color: var(--gold); margin-bottom: 10px; letter-spacing: 2px;
+        }
+
+        .location-badge {
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            color: var(--gold-light); font-size: 0.75rem; letter-spacing: 1px;
+            text-transform: uppercase; margin-bottom: 15px; background: rgba(212, 175, 55, 0.1);
+            padding: 8px 15px; border-radius: 20px; border: 1px solid rgba(212, 175, 55, 0.3);
+            width: fit-content; margin-left: auto; margin-right: auto; text-align: center;
+        }
+
+        .location-badge svg { width: 14px; height: 14px; fill: var(--gold); }
+
+        .about-description {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 40px auto;
+            padding: 0 20px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        .section-subtitle {
+            text-align: center; color: var(--text-muted); font-size: 0.8rem;
+            letter-spacing: 1px; text-transform: uppercase; margin-bottom: 40px; padding: 0 20px;
+        }
+
+        /* --- KATALOG SECTION --- */
+        #katalog { 
+            padding: 80px 15px 120px; 
+            background-color: var(--bg-secondary); 
+        }
+
+        .grid-container {
+            display: grid; 
+            grid-template-columns: 1fr; 
+            gap: 60px; 
+            max-width: 1300px; 
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--bg-dark); 
+            border: 2px solid rgba(212, 175, 55, 0.15);
+            overflow: hidden; transition: all 0.4s ease; cursor: pointer;
+            position: relative; box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            border-radius: 8px;
+            animation: fadeInUp 0.6s ease forwards; opacity: 0;
+        }
+
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.3s; }
+        .card:nth-child(4) { animation-delay: 0.4s; }
+        .card:nth-child(5) { animation-delay: 0.5s; }
+        .card:nth-child(6) { animation-delay: 0.6s; }
+
+        .card:active { transform: scale(0.98); border-color: var(--gold); }
+
+        .card-img-container {
+            width: 100%; height: 350px; overflow: hidden; position: relative;
+        }
+
+        .card img {
+            width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease;
+        }
+
+        .card-info {
+            padding: 20px 15px; 
+            text-align: center; 
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            background: #0a0a0a;
+        }
+
+        .card-name {
+            font-family: var(--font-heading); font-size: 1.3rem; 
+            margin-bottom: 5px; color: var(--gold-light); letter-spacing: 1px;
+        }
+
+        .card-price { 
+            color: var(--gold); 
+            font-weight: 600; 
+            font-size: 0.85rem; 
+            letter-spacing: 1px; 
+            padding-top: 8px;
+            border-top: 1px dashed rgba(212, 175, 55, 0.2); 
+            display: inline-block;
+            width: 70%;
+        }
+
+        /* --- KARTU CUSTOM TATTOO --- */
+        .card-custom {
+            border: 2px solid var(--gold);
+            background: linear-gradient(135deg, #0d0d0d 0%, #1a1508 100%);
+            box-shadow: 0 5px 25px rgba(212, 175, 55, 0.25);
+        }
+
+        .card-custom:hover {
+            box-shadow: 0 8px 35px rgba(212, 175, 55, 0.45);
+            border-color: var(--gold-light);
+        }
+
+        .card-custom .card-img-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle, rgba(212,175,55,0.15) 0%, rgba(5,5,5,1) 70%);
+        }
+
+        .custom-text {
+            font-family: var(--font-heading);
+            font-size: clamp(1.8rem, 8vw, 2.6rem);
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-align: center;
+            line-height: 1.3;
+            padding: 0 20px;
+            background: linear-gradient(90deg, #b5952f 0%, #d4af37 25%, #fff8d6 50%, #d4af37 75%, #b5952f 100%);
+            background-size: 200% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: shimmerReverse 4s linear infinite;
+            filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.4));
+            transition: all 0.4s ease;
+        }
+
+        .card-custom:hover .custom-text {
+            filter: drop-shadow(0 0 25px rgba(212, 175, 55, 0.8));
+            letter-spacing: 4px;
+        }
+
+        .card-custom .card-name {
+            color: var(--gold);
+            font-size: 1.4rem;
+        }
+
+        .card-custom .card-price {
+            background: var(--gold);
+            color: var(--bg-dark);
+            padding: 8px 15px;
+            border-radius: 4px;
+            border: none;
+            font-weight: 700;
+            margin-top: 5px;
+        }
+
+        /* --- MODAL DETAIL KATALOG --- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #050505; 
+            z-index: 2000; display: none; 
+            overflow-y: auto; 
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch; 
+            overscroll-behavior: contain;
+            touch-action: pan-y;
+            padding: 20px 15px 100px; 
+        }
+
+        .modal-overlay:target { display: block; }
+
+        body:has(.modal-overlay:target) {
+            overflow: hidden;
+            position: fixed;
+            width: 100%;
+            height: 100%;
+        }
+
+        body.modal-open {
+            overflow: hidden;
+            position: fixed;
+            width: 100%;
+            height: 100%;
+        }
+
+        .modal-close {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            cursor: pointer; z-index: 2001;
+        }
+
+        .modal-content {
+            max-width: 1000px; margin: 40px auto; background: var(--bg-secondary);
+            border: 1px solid var(--gold); padding: 25px 20px; position: relative;
+            animation: fadeInUp 0.4s ease; box-shadow: 0 0 50px rgba(212, 175, 55, 0.1);
+            border-radius: 8px; z-index: 2002; 
+        }
+
+        .close-btn {
+            position: fixed; 
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: rgba(13, 13, 13, 0.95);
+            border: 2px solid var(--gold);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: #ffffff; 
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 2010;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.8);
+            line-height: 1;
+            padding-bottom: 4px; 
+        }
+
+        .close-btn:hover {
+            background: var(--gold);
+            color: var(--bg-dark);
+        }
+
+        .modal-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+
+        .modal-overlay input[type="radio"] { display: none; }
+
+        .main-img-container {
+            width: 100%; height: 300px; position: relative;
+            border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 4px;
+            overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .main-img-container .img-display {
+            display: none; width: 100%; height: 100%; object-fit: cover;
+        }
+
+        /* --- LOGIKA GANTI GAMBAR UTAMA --- */
+        #k1-img1:checked ~ .modal-content .modal-grid .main-img-container .img1,
+        #k1-img2:checked ~ .modal-content .modal-grid .main-img-container .img2,
+        #k1-img3:checked ~ .modal-content .modal-grid .main-img-container .img3,
+        #k2-img1:checked ~ .modal-content .modal-grid .main-img-container .img1,
+        #k2-img2:checked ~ .modal-content .modal-grid .main-img-container .img2,
+        #k2-img3:checked ~ .modal-content .modal-grid .main-img-container .img3,
+        #k3-img1:checked ~ .modal-content .modal-grid .main-img-container .img1,
+        #k3-img2:checked ~ .modal-content .modal-grid .main-img-container .img2,
+        #k3-img3:checked ~ .modal-content .modal-grid .main-img-container .img3,
+        #k3-img4:checked ~ .modal-content .modal-grid .main-img-container .img4,
+        #k4-img1:checked ~ .modal-content .modal-grid .main-img-container .img1,
+        #k4-img2:checked ~ .modal-content .modal-grid .main-img-container .img2,
+        #k4-img3:checked ~ .modal-content .modal-grid .main-img-container .img3,
+        #k4-img4:checked ~ .modal-content .modal-grid .main-img-container .img4,
+        #k5-img1:checked ~ .modal-content .modal-grid .main-img-container .img1,
+        #k5-img2:checked ~ .modal-content .modal-grid .main-img-container .img2,
+        #k5-img3:checked ~ .modal-content .modal-grid .main-img-container .img3,
+        #k5-img4:checked ~ .modal-content .modal-grid .main-img-container .img4 {
+            display: block;
+        }
+
+        .modal-details h2 {
+            font-family: var(--font-heading); font-size: 1.8rem;
+            color: var(--gold); margin-bottom: 10px; letter-spacing: 1px;
+        }
+
+        .modal-details p {
+            color: var(--text-muted); margin-bottom: 25px; font-size: 0.85rem; line-height: 1.6;
+        }
+
+        .modal-btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* --- HARGA IMAGE TOGGLE --- */
+        .harga-toggle-input { display: none; }
+
+        .harga-image-wrapper {
+            display: none;
+            margin-bottom: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 6px;
+            overflow: hidden;
+            animation: fadeInUp 0.3s ease;
+        }
+
+        .harga-image-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .harga-toggle-input:checked ~ .modal-content .modal-details .harga-image-wrapper {
+            display: block;
+        }
+
+        /* --- GALERI DETAIL & ANGLE --- */
+        .other-photos {
+            margin-top: 15px;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            padding-top: 15px;
+        }
+
+        .other-photos h3 {
+            font-family: var(--font-heading); font-size: 0.9rem;
+            color: var(--gold); margin-bottom: 10px; letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .other-photos-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+        }
+
+        .other-photos-grid.grid-4 {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .other-photos-grid label {
+            display: block; width: 100%; height: 80px; cursor: pointer;
+            border: 2px solid transparent; border-radius: 4px;
+            overflow: hidden; transition: 0.4s;
+        }
+
+        .other-photos-grid label:hover { border-color: var(--gold); }
+        .other-photos-grid label:active {
+            border-color: var(--gold); transform: scale(0.95);
+        }
+
+        .other-photos-grid img {
+            width: 100%; height: 100%; object-fit: cover; pointer-events: none;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #000; padding: 50px 20px; text-align: center;
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .footer-contact {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1rem;
+            color: var(--text-light);
+            transition: color 0.3s;
+        }
+
+        .contact-item:hover { color: var(--gold); }
+
+        .contact-item svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--gold);
+            flex-shrink: 0;
+        }
+
+        .contact-text { text-align: left; }
+
+        .contact-text strong {
+            display: block;
+            font-size: 0.7rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 2px;
+        }
+
+        /* --- WHATSAPP FLOATING BUTTON --- */
+        .wa-float {
+            position: fixed; width: 60px; height: 60px; bottom: 20px; right: 20px;
+            background-color: #25d366; color: #FFF; border-radius: 50%;
+            text-align: center; 
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.5);
+            z-index: 1000; display: flex; align-items: center; justify-content: center;
+            transition: all 0.4s ease; animation: pulse 2s infinite;
+        }
+
+        .wa-float svg { width: 35px; height: 35px; }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        /* --- MEDIA QUERIES --- */
+        @media (min-width: 600px) {
+            .grid-container { 
+                grid-template-columns: repeat(2, 1fr); 
+                gap: 70px; 
+            }
+            .location-badge { font-size: 0.85rem; }
+            .modal-grid { grid-template-columns: 1fr 1fr; }
+            .main-img-container { height: 400px; }
+            .other-photos-grid label { height: 100px; }
+            .footer-contact { flex-direction: row; justify-content: center; gap: 40px; }
+        }
+
+        @media (min-width: 900px) {
+            nav { padding: 15px 50px; height: auto; }
+            .logo-text { font-size: 24px; }
+            .grid-container { grid-template-columns: repeat(3, 1fr); }
+            .main-img-container { height: 460px; }
+            .modal-content { padding: 50px; }
+            .other-photos-grid label { height: 120px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="logo-container">
+            <img src="./logo.png" alt="Logo Tattobyhunt" class="logo-img" onerror="this.style.display='none'">
+            <div class="logo-text">TATTOBYHUNT</div>
+        </div>
+        
+        <input type="checkbox" id="menu-toggle">
+        <label for="menu-toggle" class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+
+        <div class="nav-menu">
+            <a href="#beranda" onclick="document.getElementById('menu-toggle').checked = false;">Beranda</a>
+            <a href="#katalog" onclick="document.getElementById('menu-toggle').checked = false;">Katalog</a>
+            
+            <div class="dropdown-container">
+                <input type="checkbox" id="sosmed-toggle">
+                <label for="sosmed-toggle" class="dropdown-btn-label">Media Sosial ▾</label>
+                
+                <div class="dropdown-content">
+                    <a href="https://instagram.com/huntsector" target="_blank">Instagram @huntsector</a>
+                    <a href="https://wa.me/62895336764219?text=Halo%20Tattobyhunt,%20saya%20ingin%20konsultasi%20mengenai%20tattoo." target="_blank">WhatsApp Official</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="beranda" class="hero">
+        <div class="hero-content">
+            <h1>TATTOBYHUNT</h1>
+            <p>Premium Custom Tattoo & Art</p>
+            <div class="gold-divider"></div>
+            <a href="#katalog" class="btn-gold">Lihat Katalog</a>
+        </div>
+    </section>
+
+    <!-- KATALOG SECTION -->
+    <section id="katalog">
+        <div class="location-badge">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            Bandung, Jatinangor & Home Service
+        </div>
+
+        <p class="about-description">
+            Sedang ingin di tatto? Test drive dulu sebelum permanen. tunjukkan gaya dan karakter kamu lewat tatto temporer, Jika berminat langsung aja chat whatsappp kami.
+        </p>
+
+        <h2 class="section-title">Katalog</h2>
+        <p class="section-subtitle">Ketuk untuk melihat detail tatto</p>
+        
+        <div class="grid-container">
+            
+            <!-- KATALOG 1 -->
+            <a href="#katalog1" class="card" id="card1">
+                <div class="card-img-container">
+                    <img src="./katalog 1/utama.jpeg" alt="FINE LINE" onerror="this.src='https://via.placeholder.com/400x400?text=Foto+Tidak+Ditemukan'">
+                </div>
+                <div class="card-info">
+                    <div class="card-name">FINE LINE</div>
+                    <div class="card-price">Klik untuk melihat detail</div>
+                </div>
+            </a>
+
+            <!-- KATALOG 2 -->
+            <a href="#katalog2" class="card" id="card2">
+                <div class="card-img-container">
+                    <img src="./katalog 2/utama.jpeg" alt="MICRO" onerror="this.src='https://via.placeholder.com/400x400?text=Foto+Tidak+Ditemukan'">
+                </div>
+                <div class="card-info">
+                    <div class="card-name">MICRO</div>
+                    <div class="card-price">Klik untuk melihat detail</div>
+                </div>
+            </a>
+
+            <!-- KATALOG 3 -->
+            <a href="#katalog3" class="card" id="card3">
+                <div class="card-img-container">
+                    <img src="./katalog 3/utama.jpeg" alt="LETTERING" onerror="this.src='https://via.placeholder.com/400x400?text=Foto+Tidak+Ditemukan'">
+                </div>
+                <div class="card-info">
+                    <div class="card-name">LETTERING</div>
+                    <div class="card-price">Klik untuk melihat detail</div>
+                </div>
+            </a>
+
+            <!-- KATALOG 4 -->
+            <a href="#katalog4" class="card" id="card4">
+                <div class="card-img-container">
+                    <img src="./katalog 4/utama.jpeg" alt="BLACKWORK" onerror="this.src='https://via.placeholder.com/400x400?text=Foto+Tidak+Ditemukan'">
+                </div>
+                <div class="card-info">
+                    <div class="card-name">BLACKWORK</div>
+                    <div class="card-price">Klik untuk melihat detail</div>
+                </div>
+            </a>
+
+            <!-- KATALOG 5 -->
+            <a href="#katalog5" class="card" id="card5">
+                <div class="card-img-container">
+                    <img src="./katalog 5/utama.jpeg" alt="FLORAL" onerror="this.src='https://via.placeholder.com/400x400?text=Foto+Tidak+Ditemukan'">
+                </div>
+                <div class="card-info">
+                    <div class="card-name">FLORAL</div>
+                    <div class="card-price">Klik untuk melihat detail</div>
+                </div>
+            </a>
+
+            <!-- KATALOG 6 - CUSTOM TATTOO -->
+            <a href="https://wa.me/62895336764219?text=Halo%20Tattobyhunt,%20saya%20ingin%20konsultasi%20dan%20pesan%20Custom%20Tattoo.%20Berikut%20ide%20desain%20saya:" 
+               target="_blank" 
+               rel="noopener"
+               class="card card-custom" 
+               id="card6">
+                <div class="card-img-container">
+                    <div class="custom-text">CUSTOM<br>TATTOO</div>
+                </div>
+                <div class="card-info">
+                    <div class="card-name">Custom Tattoo</div>
+                    <div class="card-price">Chat via WhatsApp</div>
+                </div>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- MODAL DETAIL KATALOG (5 KATALOG)           -->
+    <!-- ========================================== -->
+
+    <!-- KATALOG 1 MODAL (3 foto) -->
+    <div id="katalog1" class="modal-overlay">
+        <input type="radio" name="k1-img" id="k1-img1" checked>
+        <input type="radio" name="k1-img" id="k1-img2">
+        <input type="radio" name="k1-img" id="k1-img3">
+        <input type="checkbox" id="k1-harga" class="harga-toggle-input">
+        
+        <div class="modal-close" onclick="closeModal()"></div>
+        
+        <div class="modal-content">
+            <div class="close-btn" onclick="closeModal()">&times;</div>
+            <div class="modal-grid">
+                <div class="modal-media">
+                    <div class="main-img-container">
+                        <img src="./katalog 1/utama.jpeg" class="img-display img1" alt="FINE LINE">
+                        <img src="./katalog 1/1.jpeg" class="img-display img2" alt="Angle 1">
+                        <img src="./katalog 1/2.jpeg" class="img-display img3" alt="Angle 2">
+                    </div>
+                    <div class="other-photos">
+                        <h3>Detail & Angle Lainnya</h3>
+                        <div class="other-photos-grid">
+                            <label for="k1-img1"><img src="./katalog 1/utama.jpeg"></label>
+                            <label for="k1-img2"><img src="./katalog 1/1.jpeg"></label>
+                            <label for="k1-img3"><img src="./katalog 1/2.jpeg"></label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-details">
+                    <h2>FINE LINE</h2>
+                    <p>Setiap karya seni di Tattobyhunt dirancang khusus dengan presisi tinggi, menggunakan tinta premium dan standar sterilasi tertinggi. (Tersedia Home Service area Bandung & Jatinangor).</p>
+                    
+                    <div class="harga-image-wrapper">
+                        <img src="./harga.jpeg" alt="Daftar Harga Tattobyhunt">
+                    </div>
+
+                    <div class="modal-btn-group">
+                        <label for="k1-harga" class="btn-gold-solid" style="text-align:center;">Lihat Harga</label>
+                        <a href="https://wa.me/62895336764219?text=Halo%20Tattobyhunt,%20saya%20ingin%20pasang%20tatto%20FINE%20LINE" target="_blank" class="btn-gold" style="text-align:center;">Pesan via WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- KATALOG 2 MODAL (3 foto) -->
+    <div id="katalog2" class="modal-overlay">
+        <input type="radio" name="k2-img" id="k2-img1" checked>
+        <input type="radio" name="k2-img" id="k2-img2">
+        <input type="radio" name="k2-img" id="k2-img3">
+        <input type="checkbox" id="k2-harga" class="harga-toggle-input">
+        <div class="modal-close" onclick="closeModal()"></div>
+        <div class="modal-content">
+            <div class="close-btn" onclick="closeModal()">&times;</div>
+            <div class="modal-grid">
+                <div class="modal-media">
+                    <div class="main-img-container">
+                        <img src="./katalog 2/utama.jpeg" class="img-display img1" alt="MICRO">
+                        <img src="./katalog 2/1.jpeg" class="img-display img2" alt="Angle 1">
+                        <img src="./katalog 2/2.jpeg" class="img-display img3" alt="Angle 2">
+                    </div>
+                    <div class="other-photos">
+                        <h3>Detail & Angle Lainnya</h3>
+                        <div class="other-photos-grid">
+                            <label for="k2-img1"><img src="./katalog 2/utama.jpeg"></label>
+                            <label for="k2-img2"><img src="./katalog 2/1.jpeg"></label>
+                            <label for="k2-img3"><img src="./katalog 2/2.jpeg"></label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-details">
+                    <h2>MICRO</h2>
+                    <p>Setiap karya seni di Tattobyhunt dirancang khusus dengan presisi tinggi, menggunakan tinta premium dan standar sterilasi tertinggi. (Tersedia Home Service area Bandung & Jatinangor).</p>
+                    
+                    <div class="harga-image-wrapper">
+                        <img src="./harga.jpeg" alt="Daftar Harga Tattobyhunt">
+                    </div>
+
+                    <div class="modal-btn-group">
+                        <label for="k2-harga" class="btn-gold-solid" style="text-align:center;">Lihat Harga</label>
+                        <a href="https://wa.me/62895336764219?text=Halo%20Tattobyhunt,%20saya%20ingin%20pasang%20tatto%20MICRO" target="_blank" class="btn-gold" style="text-align:center;">Pesan via WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- KATALOG 3 MODAL (4 foto) -->
+    <div id="katalog3" class="modal-overlay">
+        <input type="radio" name="k3-img" id="k3-img1" checked>
+        <input type="radio" name="k3-img" id="k3-img2">
+        <input type="radio" name="k3-img" id="k3-img3">
+        <input type="radio" name="k3-img" id="k3-img4">
+        <input type="checkbox" id="k3-harga" class="harga-toggle-input">
+        <div class="modal-close" onclick="closeModal()"></div>
+        <div class="modal-content">
+            <div class="close-btn" onclick="closeModal()">&times;</div>
+            <div class="modal-grid">
+                <div class="modal-media">
+                    <div class="main-img-container">
+                        <img src="./katalog 3/utama.jpeg" class="img-display img1" alt="LETTERING">
+                        <img src="./katalog 3/1.jpeg" class="img-display img2" alt="Angle 1">
+                        <img src="./katalog 3/2.jpeg" class="img-display img3" alt="Angle 2">
+                        <img src="./katalog 3/3.jpeg" class="img-display img4" alt="Angle 3">
+                    </div>
+                    <div class="other-photos">
+                        <h3>Detail & Angle Lainnya</h3>
+                        <div class="other-photos-grid grid-4">
+                            <label for="k3-img1"><img src="./katalog 3/utama.jpeg"></label>
+                            <label for="k3-img2"><img src="./katalog 3/1.jpeg"></label>
+                            <label for="k3-img3"><img src="./katalog 3/2.jpeg"></label>
+                            <label for="k3-img4"><img src="./katalog 3/3.jpeg"></label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-details">
+                    <h2>LETTERING</h2>
+                    <p>Setiap karya seni di Tattobyhunt dirancang khusus dengan presisi tinggi, menggunakan tinta premium dan standar sterilasi tertinggi. (Tersedia Home Service area Bandung & Jatinangor).</p>
+                    
+                    <div class="harga-image-wrapper">
+                        <img src="./harga.jpeg" alt="Daftar Harga Tattobyhunt">
+                    </div>
+
+                    <div class="modal-btn-group">
+                        <label for="k3-harga" class="btn-gold-solid" style="text-align:center;">Lihat Harga</label>
+                        <a href="https://wa.me/62895336764219?text=Halo%20Tattobyhunt,%20saya%20ingin%20pasang%20tatto%20LETTERING" target="_blank" class="btn-gold" style="text-align:center;">Pesan via WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- KATALOG 4 MODAL (4 foto) -->
+    <div id="katalog4" class="modal-overlay">
+        <input type="radio" name="k4-img" id="k4-img1" checked>
+        <input type="radio" name="k4-img" id="k4-img2">
+        <input type="radio" name="k4-img" id="k4-img3">
+        <input type="radio" name="k4-img" id="k4-img4">
+        <input type="checkbox" id="k4-harga" class="harga-toggle-input">
+        <div class="modal-close" onclick="closeModal()"></div>
+        <div class="modal-content">
+            <div class="close-btn" onclick="closeModal()">&times;</div>
+            <div class="modal-grid">
+                <div class="modal-media">
+                    <div class="main-img-container">
+                        <img src="./katalog 4/utama.jpeg" class="img-display img1" alt="BLACKWORK">
+                        <img src="./katalog 4/1.jpeg" class="img-display img2" alt="Angle 1">
+                        <img src="./katalog 4/2.jpeg" class="img-display img3" alt="Angle 2">
+                        <img src="./katalog 4/3.jpeg" class="img-display img4" alt="Angle 3">
+                    </div>
+                    <div class="other-photos">
+                        <h3>Detail & Angle Lainnya</h3>
+                        <div class="other-photos-grid grid-4">
+                            <label for="k4-img1"><img src="./katalog 4/utama.jpeg"></label>
+                            <label for="k4-img2"><img src="./katalog 4/1.jpeg"></label>
+                            <label for="k4-img3"><img src="./katalog 4/2.jpeg"></label>
+                            <label for="k4-img4"><img src="./katalog 4/3.jpeg"></label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-details">
+                    <h2>BLACKWORK</h2>
+                    <p>Setiap karya seni di Tattobyhunt dirancang khusus dengan presisi tinggi, menggunakan tinta premium dan standar sterilasi tertinggi. (Tersedia Home Service area Bandung & Jatinangor).</p>
+                    
+                    <div class="harga-image-wrapper">
+                        <img src="./harga.jpeg" alt="Daftar Harga Tattobyhunt">
+                    </div>
+
+                    <div class="modal-btn-group">
+                        <label for="k4-harga" class="btn-gold-solid" style="text-align:center;">Lihat Harga</label>
+                        <a href="https://wa.me/62895336764219?text=Halo%20Tattobyhunt,%20saya%20ingin%20pasang%20tatto%20BLACKWORK" target="_blank" class="btn-gold" style="text-align:center;">Pesan via WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- KATALOG 5 MODAL (4 foto) -->
+    <div id="katalog5" class="modal-overlay">
+        <input type="radio" name="k5-img" id="k5-img1" checked>
+        <input type="radio" name="k5-img" id="k5-img2">
+        <input type="radio" name="k5-img" id="k5-img3">
+        <input type="radio" name="k5-img" id="k5-img4">
+        <input type="checkbox" id="k5-harga" class="harga-toggle-input">
+        <div class="modal-close" onclick="closeModal()"></div>
+        <div class="modal-content">
+            <div class="close-btn" onclick="closeModal()">&times;</div>
+            <div class="modal-grid">
+                <div class="modal-media">
+                    <div class="main-img-container">
+                        <img src="./katalog 5/utama.jpeg" class="img-display img1" alt="FLORAL">
+                        <img src="./katalog 5/1.jpeg" class="img-display img2" alt="Angle 1">
+                        <img src="./katalog 5/2.jpeg" class="img-display img3" alt="Angle 2">
+                        <img src="./katalog 5/3.jpeg" class="img-display img4" alt="Angle 3">
+                    </div>
+                    <div class="other-photos">
+                        <h3>Detail & Angle Lainnya</h3>
+                        <div class="other-photos-grid grid-4">
+                            <label for="k5-img1"><img src="./katalog 5/utama.jpeg"></label>
+                            <label for="k5-img2"><img src="./katalog 5/1.jpeg"></label>
+                            <label for="k5-img3"><img src="./katalog 5/2.jpeg"></label>
+                            <label for="k5-img4"><img src="./katalog 5/3.jpeg"></label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-details">
+                    <h2>FLORAL</h2>
+                    <p>Setiap karya seni di Tattobyhunt dirancang khusus dengan presisi tinggi, menggunakan tinta premium dan standar sterilasi tertinggi. (Tersedia Home Service area Bandung & Jatinangor).</p>
+                    
+                    <div class="harga-image-wrapper">
+                        <img src="./harga.jpeg" alt="Daftar Harga Tattobyhunt">
+                    </div>
+
+                    <div class="modal-btn-group">
+                        <label for="k5-harga" class="btn-gold-solid" style="text-align:center;">Lihat Harga</label>
+                        <a href="https://wa.me/62895336764219?text=Halo%20Tattobyhunt,%20saya%20ingin%20pasang%20tatto%20FLORAL" target="_blank" class="btn-gold" style="text-align:center;">Pesan via WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-contact">
+            <a href="https://instagram.com/huntsector" target="_blank" class="contact-item">
+                <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                <div class="contact-text">
+                    <strong>Instagram</strong>
+                    @huntsector
+                </div>
+            </a>
+            <a href="https://wa.me/62895336764219" target="_blank" class="contact-item">
+                <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                <div class="contact-text">
+                    <strong>WhatsApp</strong>
+                    0895336764219
+                </div>
+            </a>
+            <a href="mailto:homestronot@gmail.com" class="contact-item">
+                <svg viewBox="0 0 24 24"><path d="M12 12.713l-11.985-9.713h23.97l-11.985 9.713zm0 2.574l-12-9.725v15.438h24v-15.438l-12 9.725z"/></svg>
+                <div class="contact-text">
+                    <strong>Email</strong>
+                    homestronot@gmail.com
+                </div>
+            </a>
+        </div>
+    </footer>
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <a href="https://wa.me/62895336764219?text=Halo%20Tattobyhunt,%20saya%20tertarik%20untuk%20buat%20tattoo." class="wa-float" target="_blank" title="Chat Kami">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+    </a>
+
+    <script>
+        (function () {
+            const body  = document.body;
+            const root  = document.documentElement;
+            let savedScrollY = 0;
+            let isClosing    = false;
+
+            document.querySelectorAll('.card[href^="#katalog"]').forEach(function (card) {
+                card.addEventListener('click', function () {
+                    savedScrollY = window.scrollY;
+                });
+            });
+
+            function lockScroll() {
+                body.classList.add('modal-open');
+                body.style.top = -savedScrollY + 'px';
+            }
+            function unlockScroll() {
+                body.classList.remove('modal-open');
+                body.style.top = '';
+            }
+
+            function activeModal() {
+                if (!location.hash) return null;
+                try {
+                    return document.querySelector(location.hash + '.modal-overlay');
+                } catch (e) { return null; }
+            }
+
+            function syncModalState() {
+                const modal = activeModal();
+
+                if (modal) {
+                    if (!body.classList.contains('modal-open')) {
+                        if (savedScrollY === 0) savedScrollY = window.scrollY;
+                        lockScroll();
+                    }
+                    requestAnimationFrame(function () {
+                        modal.scrollTop = 0;
+                    });
+                } else {
+                    unlockScroll();
+
+                    if (isClosing) {
+                        root.classList.add('no-smooth');
+                        window.scrollTo(0, savedScrollY);
+                        requestAnimationFrame(function () {
+                            requestAnimationFrame(function () {
+                                root.classList.remove('no-smooth');
+                                isClosing = false;
+                            });
+                        });
+                    }
+                }
+            }
+
+            window.addEventListener('hashchange', syncModalState);
+            window.addEventListener('DOMContentLoaded', syncModalState);
+
+            window.closeModal = function () {
+                if (!location.hash) {
+                    unlockScroll();
+                    return;
+                }
+                isClosing = true;
+                const y = savedScrollY;
+                root.classList.add('no-smooth');
+                location.hash = '';
+                requestAnimationFrame(function () {
+                    window.scrollTo(0, y);
+                    requestAnimationFrame(function () {
+                        root.classList.remove('no-smooth');
+                        isClosing = false;
+                    });
+                });
+            };
+        })();
+    </script>
+
+</body>
+</html>
